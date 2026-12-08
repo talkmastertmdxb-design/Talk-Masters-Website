@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 
 /** The main suite runs with no launch scheduled: the site is open and /launch only rehearses. */
 
-const HEADLINE = "A new stage. A louder voice.";
+const HEADLINE = "A new home for Talk-Masters";
 
 test("with no launch scheduled, /launch sends visitors home", async ({ page }) => {
   await page.goto("/launch");

@@ -3,7 +3,10 @@ import badge from "../../../public/brand/talk-masters-badge.webp";
 import { remainingSentence, type LaunchPhase, type Remaining } from "@/lib/launch/launch";
 
 const pad = (value: number): string => String(value).padStart(2, "0");
-const unit = (value: number, word: string): string => (value === 1 ? word : `${word}s`);
+const unit = (value: number, word: string): string => {
+  const label = value === 1 ? word : `${word}s`;
+  return label.charAt(0).toUpperCase() + label.slice(1);
+};
 
 /** The badge and name, not a link: there is nowhere to go yet. */
 export function LaunchBrand() {
@@ -40,7 +43,7 @@ interface CountdownProps {
 export function Countdown({ remaining: left, phase }: CountdownProps) {
   const finalMinute = phase !== "waiting";
   const all = [
-    { value: left.days, text: String(left.days), word: "day" },
+    { value: left.days, text: pad(left.days), word: "day" },
     { value: left.hours, text: pad(left.hours), word: "hour" },
     { value: left.minutes, text: pad(left.minutes), word: "minute" },
     { value: left.seconds, text: pad(left.seconds), word: "second" },

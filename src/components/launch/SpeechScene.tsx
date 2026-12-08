@@ -9,11 +9,11 @@ import type { SceneProps } from "./scenes";
 import { useFinale, type FinaleBuilder } from "./useFinale";
 
 const SIGNALS: Record<LaunchPhase, string> = {
-  waiting: "The timing light comes on in the final minute.",
-  green: "Green: the final minute has begun.",
-  amber: "Amber: thirty seconds to go.",
-  red: "Red: the speaker is about to begin.",
-  live: "The new website is opening.",
+  waiting: "The timing light comes on in the final minute",
+  green: "Green: the final minute has begun",
+  amber: "Amber: thirty seconds to go",
+  red: "Red: the speaker is about to begin",
+  live: "The new website is opening",
 };
 
 /**
@@ -40,14 +40,6 @@ const openTheStage: FinaleBuilder = (q) =>
     .to(q(".sp__welcome"), { opacity: 0, duration: 0.35, ease: "power2.in" }, 2.5)
     .to(q(".sp__curtain"), { backgroundColor: "#0b1220", duration: 0.5, ease: "none" }, 2.55);
 
-function Swoosh() {
-  return (
-    <svg className="sp__swoosh" viewBox="0 0 520 26" aria-hidden="true" focusable="false">
-      <path d="M4 20 C 140 2, 330 0, 516 14" />
-    </svg>
-  );
-}
-
 function BellIcon() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" className="sp__cta-icon">
@@ -60,15 +52,6 @@ function Chevron({ direction }: { direction: "down" | "right" }) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" className={`sp__chevron sp__chevron--${direction}`}>
       <path d={direction === "down" ? "m6 9 6 6 6-6" : "m9 6 6 6-6 6"} />
-    </svg>
-  );
-}
-
-function CalendarGlyph() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" className="sp__date-icon">
-      <rect x="3" y="5" width="18" height="16" rx="2" />
-      <path d="M3 10h18M8 3v4M16 3v4" />
     </svg>
   );
 }
@@ -92,19 +75,16 @@ export function SpeechScene({
       <div className="sp__words">
         <LaunchBrand />
 
-        <div>
-          <h1 className="sp__title">
-            <span className="sp__line">A new stage.</span> <em className="sp__line">A louder voice.</em>
-          </h1>
-          <Swoosh />
-        </div>
+        <h1 className="sp__title">
+          <span className="sp__line">A new home for</span> <span className="sp__line">Talk-Masters</span>
+        </h1>
 
         <p className="sp__lead">Talk-Masters is getting ready for its next chapter. Be there when it opens.</p>
 
         <div className="sp__count">
-          <p className="sp__eyebrow">The big reveal begins in</p>
+          <p className="sp__eyebrow">The reveal begins in</p>
           <Countdown remaining={remaining} phase={phase} />
-          <p className="sp__when">{dateLine}, Dubai</p>
+          <p className="sp__when">{dateLine} · Dubai</p>
           <p className="sp__signal">
             <span aria-hidden="true" className="sp__lamps">
               <span className="sp__lamp sp__lamp--green" />
@@ -159,7 +139,7 @@ export function SpeechScene({
         </div>
         <p className="sp__note">Talk-Masters Club · Sunday meetings at {venueLine}</p>
         {previewSeconds !== null && (
-          <p className="sp__preview">Preview rehearsal. The live site is not affected.</p>
+          <p className="sp__preview">Preview rehearsal — the live site is not affected</p>
         )}
       </section>
 
@@ -169,19 +149,10 @@ export function SpeechScene({
           {photo}
           <figcaption>Your turn is coming</figcaption>
         </figure>
-        <p className="sp__date">
-          <span className="sp__date-day">
-            <CalendarGlyph />
-            {dateLine}
-          </span>
-          <span className="sp__date-place">Dubai, UAE</span>
-        </p>
       </div>
 
       <div aria-hidden="true" className="sp__curtain">
-        <p className="sp__welcome">
-          Welcome to the <em>new</em> Talk-Masters.
-        </p>
+        <p className="sp__welcome">Welcome to the new Talk-Masters</p>
       </div>
     </div>
   );
